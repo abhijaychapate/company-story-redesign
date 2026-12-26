@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme{--color-paper:#f7f6f2;--color-ink:#14213d;--color-slate:#5b6678;--color-teal:#0f766e;--color-loss:#b42318;--color-doubt:#b45309;--font-sans:Inter,system-ui,sans-serif;--font-serif:Newsreader,Georgia,serif}
+body{background:var(--color-paper);color:var(--color-ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hatch{background:repeating-linear-gradient(45deg,#b45309 0 3px,#fde7c7 3px 6px)!important}
+td,th{padding:.7rem .5rem;text-align:right}td:first-child,th:first-child{text-align:left}
+@media(max-width:639px){thead{display:none}tr{display:block;padding:.75rem 0}td{display:flex;justify-content:space-between;padding:.15rem 0}td::before{content:attr(data-l);color:var(--color-slate)}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 25%}.grow{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes rise{from{transform:translateY(32px)}}@keyframes grow{from{scale:.2 1}}
