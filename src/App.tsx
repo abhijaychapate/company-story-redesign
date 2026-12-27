@@ -60,7 +60,15 @@ function App() {
   const [sample, setSample] = useState<ReturnType<typeof analyse>>()
   const [own, setOwn] = useState<{ d: ReturnType<typeof analyse>, n: number }>()
   const [error, setError] = useState('')
- useEffect(() => { fetch('/filings.json').then(r => r.text()).then(t => setSample(read(t))).catch(e => setError(e.message)) }, [])
+ useEffect(() => {
+  fetch(`${import.meta.env.BASE_URL}filings.json`)
+    .then(r => {
+      if (!r.ok) throw new Error('Failed to load filings.json')
+      return r.text()
+    })
+    .then(t => setSample(read(t)))
+    .catch(e => setError(e.message))
+}, [])
   const load = (text: string) => { try { const d = read(text); setOwn(o => ({ d, n: (o?.n ?? 0) + 1 })); return '' } catch (e) { return (e as Error).message } }
   const d = own?.d ?? sample
   if (error) return <p role="alert" className="p-6">Could not read the filings. {error}</p>
