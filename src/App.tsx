@@ -30,7 +30,7 @@ function Report({ d, custom }: { d: D, custom: boolean }) {
     <header className="border-ink flex flex-wrap items-center justify-between gap-3 border-b-4 pb-3">
       <strong className="font-serif text-2xl">FileSure</strong>
       <nav className="order-last flex w-full gap-4 overflow-x-auto text-sm sm:order-none sm:w-auto">{[['overview', 'Overview'], ['journey', 'Journey'], ['behind', 'Questions'], ['filings', 'Filings'], ['try', 'Try a file']].map(([h, t]) => <a key={h} href={`#${h}`} className="shrink-0 py-1 hover:underline">{t}</a>)}</nav>
-      <a className="bg-ink text-paper px-3 py-2 text-sm" href="/filings.json" download="filesure-original-filings.json">Download {custom ? 'sample' : 'the'} filings (JSON)</a>
+      <a className="bg-ink text-paper px-3 py-2 text-sm" href={`${import.meta.env.BASE_URL}filings.json`} download="filesure-original-filings.json">Download {custom ? 'sample' : 'the'} filings (JSON)</a>
     </header>
     <section className="py-10 sm:py-16">
       <p className="text-sm font-semibold">{d.name}</p>
@@ -60,7 +60,7 @@ function App() {
   const [sample, setSample] = useState<ReturnType<typeof analyse>>()
   const [own, setOwn] = useState<{ d: ReturnType<typeof analyse>, n: number }>()
   const [error, setError] = useState('')
-  useEffect(() => { fetch('/filings.json').then(r => r.text()).then(t => setSample(read(t))).catch(e => setError(e.message)) }, [])
+ useEffect(() => { fetch('/filings.json').then(r => r.text()).then(t => setSample(read(t))).catch(e => setError(e.message)) }, [])
   const load = (text: string) => { try { const d = read(text); setOwn(o => ({ d, n: (o?.n ?? 0) + 1 })); return '' } catch (e) { return (e as Error).message } }
   const d = own?.d ?? sample
   if (error) return <p role="alert" className="p-6">Could not read the filings. {error}</p>
@@ -74,3 +74,4 @@ class Safe extends Component<{ children: ReactNode }, { bad: boolean }> {
   render() { return this.state.bad ? <p role="alert" className="p-6">This file has a structure the page cannot show. Reload to return to the sample company.</p> : this.props.children }
 }
 createRoot(document.getElementById('root')!).render(<App />)
+ 
